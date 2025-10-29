@@ -407,25 +407,29 @@ function App() {
   }
 
   return (
-    <div 
+    <div
       ref={containerRef}
-      className="w-full h-screen overflow-hidden bg-black relative"
-      style={{
-        transform: `translateY(-${currentIndex * 100}vh)`,
-        transition: 'transform 0.3s ease-out'
-      }}
+      className="w-full h-screen overflow-hidden bg-black"
     >
-      {artifacts.map((artifact, index) => (
-        <ArtifactCard
-          key={artifact.id}
-          artifact={artifact}
-          isActive={index === currentIndex}
-          onLike={handleLike}
-          onComment={handleComment}
-          onShare={handleShare}
-          onBookmark={handleBookmark}
-        />
-      ))}
+      <div
+        className="relative"
+        style={{
+          transform: `translateY(-${currentIndex * 100}vh)`,
+          transition: 'transform 0.3s ease-out'
+        }}
+      >
+        {artifacts.map((artifact, index) => (
+          <ArtifactCard
+            key={artifact.id}
+            artifact={artifact}
+            isActive={index === currentIndex}
+            onLike={handleLike}
+            onComment={handleComment}
+            onShare={handleShare}
+            onBookmark={handleBookmark}
+          />
+        ))}
+      </div>
 
       {/* Navigation dots */}
       <div className="fixed right-2 top-1/2 transform -translate-y-1/2 flex flex-col space-y-2 z-50">
